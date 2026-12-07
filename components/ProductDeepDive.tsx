@@ -570,8 +570,8 @@ const SystemArchitecture: React.FC = () => {
             <div className="flex-1 relative bg-slate-900 min-h-[400px]">
                 {/* Static Map Background */}
                 <img 
-                    src={PRODUCT_IMAGES.DASHBOARD_MAP} 
-                    alt="Dashboard Map View" 
+                    src={PRODUCT_IMAGES.SCOUT_OS_GIS} 
+                    alt="Scout OS GIS Dashboard" 
                     className="absolute inset-0 w-full h-full object-cover opacity-30 md:opacity-60"
                 />
                 

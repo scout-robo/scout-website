@@ -51,7 +51,26 @@ const teamMembers = [
     // }
 ];
 
-const advisors = [
+interface Advisor {
+    name: string;
+    role: string;
+    image: string;
+    imagePosition?: 'left' | 'right';
+}
+
+const advisors: Advisor[] = [
+    {
+        name: "Matthew Igoe",
+        role: "President & COO R. J. Corman Railroad, Former COO BNSF Railway",
+        image: ADVISOR_IMAGES.IGOE_ITZKOFF,
+        imagePosition: 'left'
+    },
+    {
+        name: "Don Itzkoff",
+        role: "Founder Transport Strategies LLC, Former Deputy FRA Administrator, ex-Wabtec & GE Transportation",
+        image: ADVISOR_IMAGES.IGOE_ITZKOFF,
+        imagePosition: 'right'
+    },
     {
         name: "Raymond T Betler",
         role: "Former Wabtec CEO, Chairman LB Foster",
@@ -70,14 +89,12 @@ const advisors = [
     {
         name: "Rahul Mangharam",
         role: "Professor at UPenn, leader in DOT safety and transportation systems",
-        image: TEAM_IMAGES.RAHUL_MANGHARAM,
-        bio: "Professor at UPenn and a respected voice in DOT safety, transportation systems, and public-sector innovation."
+        image: TEAM_IMAGES.RAHUL_MANGHARAM
     },
     {
         name: "Josh Devon",
         role: "Former COO of Flashpoint, CEO of Sondera",
-        image: TEAM_IMAGES.JOSH_DEVON,
-        bio: "Former COO of Flashpoint and CEO of Sondera, bringing deep operator, founder, and growth experience to autonomy."
+        image: TEAM_IMAGES.JOSH_DEVON
     }
 ];
 
@@ -101,7 +118,7 @@ export const AboutUs: React.FC = () => {
                     <div>
                         <h2 className="text-3xl font-bold text-white mb-6">Born from the Rails</h2>
                         <p className="text-slate-400 leading-relaxed mb-6">
-                            Scout Robotics Inc. (Formerly Sahay AI, Inc.) was founded by a team of passionate robotics engineers and transit experts who saw a fundamental problem: infrastructure maintenance is reactive, dangerous, and outdated.
+                            Scout Robotics Inc. (Formerly Sahay AI, Inc.) was founded by a team of passionate robotics engineers and transportation experts who saw a fundamental problem: infrastructure maintenance is reactive, dangerous, and outdated.
                         </p>
                         <p className="text-slate-400 leading-relaxed">
                             We saw first hand that specialized inspection vehicles and inspection siloes were too infrequent, expensive and prone to mistakes. The solution wasn't to build more inspection cars, but to turn the thousands of trains and trucks already moving into smart vehicles.
@@ -179,7 +196,12 @@ export const AboutUs: React.FC = () => {
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {advisors.map((advisor, idx) => (
                         <div key={idx} className="flex items-center gap-6 bg-[#151e32] p-6 rounded-xl border border-white/5">
-                            <img src={advisor.image} alt={advisor.name} className="w-20 h-20 rounded-full object-cover border-2 border-white/10" />
+                            <img
+                                src={advisor.image}
+                                alt={advisor.name}
+                                style={advisor.imagePosition ? { objectPosition: advisor.imagePosition } : undefined}
+                                className="w-20 h-20 rounded-full object-cover border-2 border-white/10"
+                            />
                             <div>
                                 <h3 className="text-lg font-bold text-white mb-1">{advisor.name}</h3>
                                 <p className="text-slate-400 text-sm">{advisor.role}</p>

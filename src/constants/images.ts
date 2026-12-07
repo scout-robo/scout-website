@@ -32,6 +32,7 @@ export const ADVISOR_IMAGES = {
   RAYMOND_BETLER: '/images/team/raymond-betler.jpg',
   LESLIE_RICHARDS: '/images/team/leslie-richards.png',
   RANDELL_IWASAKI: '/images/team/randell-iwasaki.jpg',
+  IGOE_ITZKOFF: '/images/news/igoe-itzkoff-advisors.jpg',
 } as const;
 
 // News Items
@@ -87,6 +88,7 @@ export const PRODUCT_IMAGES = {
   X_SERIES: '/images/products/larre.png', // X Series (Corridor Intelligence)  
   T_SERIES: '/images/products/forge.png', // T Series (Track Geometry)
   SCOUT_OS: '/images/products/ScoutOS.png', // Scout OS Platform
+  SCOUT_OS_GIS: '/images/products/scout-os-gis.png', // Scout OS GIS / Defects view
   DASHBOARD_MAP: '/images/products/dashboard-map.png',
 } as const;
 

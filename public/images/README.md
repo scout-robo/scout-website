@@ -86,6 +86,26 @@ import { TEAM_IMAGES } from '../src/constants/images';
 - **Solution Backgrounds**: 2400x1350px (16:9 landscape)
 - **Technology Images**: 1600x900px (16:9 landscape)
 
+## 📰 Newsroom Articles
+
+News articles are loaded from `Scout_Robotics_24_Article_Newsroom_Pack.md`. Each numbered section becomes its own article in the archive. Product news and product insights are grouped under the Technology filter.
+
+Cards display the month and year, the article's `Location` when supplied, and an estimated read time. Add a `**Location:**` line to an article section only when the location is known; Field stories are grouped with other articles under the Insights filter.
+
+Article headlines capitalize the first word, nouns, and proper names; other words stay lowercase.
+
+To add a dedicated article image:
+
+1. Add the image to `public/images/news/` using a lowercase, hyphenated filename.
+2. Make sure that image file is not already assigned to another newsroom article.
+3. Add this metadata line anywhere in that article's section:
+
+```md
+**Image:** /images/news/your-article-image.jpg
+```
+
+If an article has no `Image` line, the site uses its article-specific image mapping in `src/news.ts`; do not reuse an image path. The parser rejects duplicate image assignments. To add an article, append the next numbered `## NN | ...` section with `Card summary`, date/category metadata, and a `### Public article draft`; no React changes are needed.
+
 ### File Format Best Practices
 
 - **Photos**: Use `.jpg` or `.webp` for smaller file sizes

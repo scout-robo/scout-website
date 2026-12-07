@@ -16,11 +16,13 @@ import { PrivacyPolicy, TermsOfService, Security } from './components/Legal';
 import { AboutUs } from './components/Company';
 import { APIDocs } from './components/Documentation';
 import { AutomatedInspection, EdgeSoftware, CloudDashboard } from './components/Solutions';
+import { NewsArticle } from './src/news';
 
 export type Page = 
   | 'home' 
   | 'careers' 
   | 'news'
+  | 'news-article'
   | 'about' 
   | 'privacy' 
   | 'terms' 
@@ -32,11 +34,20 @@ export type Page =
 
 function App() {
   const [currentPage, setCurrentPage] = useState<Page>('home');
+  const [selectedNewsArticle, setSelectedNewsArticle] = useState<NewsArticle | null>(null);
+
+  const openNewsArticle = (article: NewsArticle) => {
+    setSelectedNewsArticle(article);
+    setCurrentPage('news-article');
+  };
 
   const renderPage = () => {
     switch (currentPage) {
       case 'careers': return <Careers />;
-      case 'news': return <NewsPage onNavigate={setCurrentPage} />;
+      case 'news': return <NewsPage onNavigate={setCurrentPage} onOpenArticle={openNewsArticle} />;
+      case 'news-article': return selectedNewsArticle ? (
+        <NewsPage article={selectedNewsArticle} onNavigate={setCurrentPage} />
+      ) : <NewsPage onNavigate={setCurrentPage} />;
       case 'privacy': return <PrivacyPolicy />;
       case 'terms': return <TermsOfService />;
       case 'security': return <Security />;
@@ -56,7 +67,7 @@ function App() {
             <IndustryFocus />
             <Features />
             <SystemArchitecture />
-            <News onNavigate={setCurrentPage} />
+            <News onNavigate={setCurrentPage} onOpenArticle={openNewsArticle} />
             
             {/* CTA Section */}
             <section className="py-32 bg-scout-dark relative overflow-hidden">
