@@ -140,3 +140,7 @@ nav .active{color:var(--scout)}
 .cta .ghost:hover{background:rgba(255,255,255,.06)}
 .cta small{display:block;color:#64748B;font:400 13px/1 "JetBrains Mono",monospace;letter-spacing:.5px}
 @media print{.cta{display:none}}
+/* ---- Prominent Download PDF button ---- */
+.resultstrip #pdf{background:#fff;color:#0B1120;border:0;font-weight:800;text-transform:uppercase;letter-spacing:1px;font-size:14px;padding:14px 26px;box-shadow:0 8px 24px rgba(2,6,23,.45);transition:transform .2s,box-shadow .2s}
+.resultstrip #pdf:hover{background:#fff;transform:translateY(-2px);box-shadow:0 12px 30px rgba(2,6,23,.6)}
+.resultstrip #pdf:disabled{opacity:.6;transform:none}
