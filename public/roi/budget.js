@@ -1,4 +1,23 @@
 let selected=0;
+let mobileDetailsOpen=false;
+const mobileDepartments=window.matchMedia('(max-width: 700px)');
+function layoutDepartmentDetails(){
+ const explorer=app.querySelector('.explorer'),orbit=explorer?.querySelector('.orbit'),panel=explorer?.querySelector('.quick');
+ if(!explorer||!orbit||!panel)return;
+ explorer.append(panel);
+ const buttons=[...orbit.querySelectorAll('[data-node]')];
+ buttons.forEach((button,i)=>{
+  const active=i===selected&&(!mobileDepartments.matches||mobileDetailsOpen);
+  button.classList.toggle('chosen',active);
+  button.setAttribute('aria-pressed',String(active));
+  if(mobileDepartments.matches){button.setAttribute('aria-expanded',String(active));button.setAttribute('aria-controls','department-details')}
+  else{button.removeAttribute('aria-expanded');button.removeAttribute('aria-controls')}
+ });
+ panel.id='department-details';
+ panel.hidden=mobileDepartments.matches&&!mobileDetailsOpen;
+ if(mobileDepartments.matches){const rowEnd=buttons[Math.min(selected+(selected%2===0?1:0),buttons.length-1)];rowEnd.after(panel)}
+}
+mobileDepartments.addEventListener('change',layoutDepartmentDetails);
 const usd=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
 const percent=n=>n.toLocaleString('en-US',{maximumFractionDigits:2})+'%';
 const train='<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="27" y="16" width="46" height="54" rx="12"/><rect x="34" y="28" width="32" height="18" rx="4"/><path d="M39 70 24 90m37-20 15 20M32 80h36M28 86h44M43 22h14"/><circle cx="38" cy="58" r="3"/><circle cx="62" cy="58" r="3"/></g></svg>';
@@ -90,7 +109,7 @@ if(s.done)applyBudgets();
 function renderProjection(){const t=estimate(s,view),row=t.rows[selected];
 const pts=categories.map((_,i)=>{const a=(360*i/categories.length-90)*Math.PI/180;return [50+36*Math.cos(a),50+41*Math.sin(a)]});
 $('#projection').innerHTML='<div class="resultstrip"><div><small>'+ (s.fee==null?'Scout savings':'Scout savings after cost')+'</small><strong>'+usd(t.net)+'</strong></div><div><small>Operating opportunity</small><b>'+usd(t.op)+'</b></div><div><small>Capital opportunity</small><b>'+usd(t.cap)+'</b></div><button id="pdf">Download PDF</button></div><div class="explorer"><div class="orbit"><svg viewBox="0 0 100 100" preserveAspectRatio="none" class="rails" aria-hidden="true"><ellipse cx="50" cy="50" rx="36" ry="41"/>'+pts.map(([x,y],i)=>'<path class="'+(i===selected?'lit':'')+'" d="M50 50 Q50 '+y+' '+x+' '+y+'"/>').join('')+'</svg><div class="hub">'+train+'</div>'+pts.map(([x,y],i)=>'<button class="stop '+(i===selected?'chosen':'')+'" data-node="'+i+'" aria-pressed="'+(i===selected)+'" style="--x:'+x+'%;--y:'+y+'%">'+esc(categories[i][0])+'<small>'+usd(t.rows[i].spend)+'</small></button>').join('')+'</div><article class="quick"><small class="meta">'+esc(categories[selected][0])+'</small><h2>'+esc(measures[selected])+'</h2><div class="answer"><small>Scout savings</small><strong>'+usd(row.spend)+'</strong></div><p>'+esc(expenses[selected])+' '+esc(categories[selected][3])+'</p><details><summary>Override activity budget</summary><form id="adjust">'+input('override','Annual spend on this activity ($)',row.custom?row.spend:Math.round(row.spend),true)+'<button>Apply override</button> <button type="button" id="reset">Use modeled budget</button></form></details><div class="metricchips" aria-label="Affected metrics">'+chips[selected].map(m=>'<span>'+esc(m)+'</span>').join('')+'</div><button id="related" class="link">View department metrics</button></article></div><details class="modelnote"><summary>How the estimate is calculated</summary><p>'+esc(workflow[selected])+'</p><p>The amount shown is this activity’s share of the relevant budget pool. An override uses your activity budget and redistributes the remaining pool.</p></details>';
-setupAmount('override');app.querySelectorAll('[data-node]').forEach(b=>b.onclick=()=>{selected=+b.dataset.node;budgets();app.querySelector('[aria-pressed="true"]').focus({preventScroll:true})});$('#related').onclick=()=>{dep=categories[selected][1];q=impact='';tracked=false;$('#budget').classList.remove('active');atlas()};$('#adjust').onsubmit=e=>{e.preventDefault();const v=amountValue($('#override').value);const pool=assignments[selected][0][0],other=t.rows.filter(x=>x.custom&&x.i!==selected&&assignments[x.i][0][0]===pool).reduce((n,x)=>n+x.spend,0);if(v+other>poolAmount(s,view,pool)+.01){alert('Combined activity spending exceeds the annual budget. Enter a smaller distinct activity budget.');return}s.over[selected]=v;save();budgets()};$('#reset').onclick=()=>{delete s.over[selected];save();budgets()};$('#pdf').onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{await report(s,view)}catch{alert('Could not generate the PDF. Please try again.')}finally{b.disabled=false}}}}
+setupAmount('override');app.querySelectorAll('[data-node]').forEach(b=>b.onclick=()=>{const next=+b.dataset.node;if(mobileDepartments.matches)mobileDetailsOpen=next!==selected||!mobileDetailsOpen;selected=next;budgets();app.querySelector('[data-node="'+next+'"]').focus({preventScroll:true})});$('#related').onclick=()=>{dep=categories[selected][1];q=impact='';tracked=false;$('#budget').classList.remove('active');atlas()};$('#adjust').onsubmit=e=>{e.preventDefault();const v=amountValue($('#override').value);const pool=assignments[selected][0][0],other=t.rows.filter(x=>x.custom&&x.i!==selected&&assignments[x.i][0][0]===pool).reduce((n,x)=>n+x.spend,0);if(v+other>poolAmount(s,view,pool)+.01){alert('Combined activity spending exceeds the annual budget. Enter a smaller distinct activity budget.');return}s.over[selected]=v;save();budgets()};$('#reset').onclick=()=>{delete s.over[selected];save();budgets()};$('#pdf').onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{await report(s,view)}catch{alert('Could not generate the PDF. Please try again.')}finally{b.disabled=false}};layoutDepartmentDetails()}}
 function budgetExamples(){
  const cases=[
    ['Caltrain','FY2025 adopted','Public transit',238.1,74.6,'https://www.caltrain.com/news/caltrain-board-directors-approves-budgets-fy2024-and-fy2025'],

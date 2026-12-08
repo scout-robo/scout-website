@@ -144,3 +144,28 @@ nav .active{color:var(--scout)}
 .resultstrip #pdf{background:#fff;color:#0B1120;border:0;font-weight:800;text-transform:uppercase;letter-spacing:1px;font-size:14px;padding:14px 26px;box-shadow:0 8px 24px rgba(2,6,23,.45);transition:transform .2s,box-shadow .2s}
 .resultstrip #pdf:hover{background:#fff;transform:translateY(-2px);box-shadow:0 12px 30px rgba(2,6,23,.6)}
 .resultstrip #pdf:disabled{opacity:.6;transform:none}
+
+.menu-toggle{display:none}
+@media(max-width:767px){
+  header{height:72px;flex-wrap:nowrap;padding-inline:24px}
+  .brand,.menu-toggle{position:relative;z-index:51}
+  .menu-toggle{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;font-size:26px;line-height:1}
+  #roi-nav{display:none;position:fixed;inset:0;z-index:50;flex-direction:column;justify-content:center;align-items:center;gap:24px;padding:80px 24px;background:rgba(11,17,32,.97)}
+  .menu-toggle[aria-expanded="true"]+#roi-nav{display:flex}
+  #roi-nav button{min-height:44px;text-align:center;font:700 22px/1.3 "Inter",Arial,sans-serif;letter-spacing:0;text-transform:none}
+  .hero,main{padding-inline:24px}
+  .hero{padding-block:48px}
+  .hero div{max-width:100%}
+  .cta{padding-inline:24px}
+  .ctabtns{flex-direction:column}
+  .cta a{justify-content:center}
+}
+@media(max-width:700px){
+  .orbit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-height:0;padding:16px}
+  .orbit .rails,.orbit .hub{display:none}
+  .orbit .stop,.orbit .stop:hover{position:static;transform:none;min-width:0;min-height:60px;white-space:normal;overflow-wrap:anywhere}
+  .orbit .stop small{overflow-wrap:anywhere}
+  .orbit .quick{grid-column:1/-1}
+  .resultstrip strong,.resultstrip b,.answer strong{overflow-wrap:anywhere}
+  .layout>section,.quick,.dollar input{min-width:0}
+}

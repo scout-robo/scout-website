@@ -1,4 +1,11 @@
 const $=s=>document.querySelector(s), app=$('#app'),modal=$('#modal'),detail=$('#detail');
+const menuToggle=$('.menu-toggle'),nav=$('#roi-nav');
+let previousOverflow='';
+function setMenu(open){if(open){previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden'}else if(menuToggle.getAttribute('aria-expanded')==='true'){document.body.style.overflow=previousOverflow}menuToggle.setAttribute('aria-expanded',String(open));menuToggle.setAttribute('aria-label',open?'Close menu':'Open menu');menuToggle.firstElementChild.textContent=open?'×':'☰'}
+menuToggle.onclick=()=>setMenu(menuToggle.getAttribute('aria-expanded')!=='true');
+nav.addEventListener('click',e=>{if(e.target.closest('button')&&menuToggle.getAttribute('aria-expanded')==='true'){setMenu(false);menuToggle.focus()}});
+document.addEventListener('keydown',e=>{if(menuToggle.getAttribute('aria-expanded')!=='true')return;if(e.key==='Escape'){setMenu(false);menuToggle.focus()}else if(e.key==='Tab'){const buttons=[menuToggle,...nav.querySelectorAll('button')],first=buttons[0],last=buttons[buttons.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+window.matchMedia('(min-width: 768px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let db=JSON.parse(localStorage.getItem('scout-atlas-v1')||'{"custom":[],"tracked":[],"fields":{},"values":{}}');
 const save=()=>localStorage.setItem('scout-atlas-v1',JSON.stringify(db)), all=()=>[...metrics,...db.custom];
