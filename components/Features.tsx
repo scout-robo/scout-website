@@ -1,17 +1,29 @@
 import React from 'react';
-import { Zap, Shield, Database, Clock } from 'lucide-react';
+import { Zap, Shield, Database, Clock, Calculator, ArrowUpRight } from 'lucide-react';
 import { FEATURE_IMAGES } from '../src/constants/images';
 
 const Features: React.FC = () => {
   return (
     <section id="benefits" className="py-24 bg-scout-dark">
       <div className="container mx-auto px-6">
-        <div className="mb-16">
-            <span className="text-scout-primary font-mono text-xs tracking-widest uppercase mb-2 block">Operational Excellence</span>
-            <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">Why Modern Networks Choose Scout</h2>
-            <p className="text-slate-400 text-lg max-w-2xl">
-                We don't just collect data. We help you run a faster, safer, and more efficient network.
-            </p>
+        <div className="mb-16 flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8">
+            <div className="min-w-0">
+                <span className="text-scout-primary font-mono text-xs tracking-widest uppercase mb-2 block">Operational Excellence</span>
+                <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">Why Modern Networks Choose Scout</h2>
+                <p className="text-slate-400 text-lg max-w-2xl">
+                    We don't just collect data. We help you run a faster, safer, and more efficient network.
+                </p>
+            </div>
+            <a
+                href="/roi/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group shrink-0 inline-flex items-center gap-3 self-start whitespace-nowrap bg-scout-primary text-white px-6 py-3.5 font-bold text-sm uppercase tracking-wider shadow-lg shadow-scout-primary/30 hover:bg-blue-600 hover:shadow-scout-primary/50 hover:-translate-y-0.5 transition-all duration-300"
+            >
+                <Calculator className="w-5 h-5" />
+                Explore ROI For Your Organization
+                <ArrowUpRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
         </div>
         
         <div className="grid md:grid-cols-2 lg:grid-cols-3 grid-rows-2 gap-6 h-auto lg:h-[800px]">
